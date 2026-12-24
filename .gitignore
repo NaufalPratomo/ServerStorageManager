@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build outputs
+web/dist/
+dist-portable/
+dist/
+
+# Runtime data & SQLite database
+data/
+*.db
+*.db-shm
+*.db-wal
+*.pid
+.ssm-trash/
+.ssm-part-*
+.ssm-tmp-*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Tooling & test artifacts
+.playwright-mcp/
+.superpowers/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
