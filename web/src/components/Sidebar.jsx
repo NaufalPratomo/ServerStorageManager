@@ -3,6 +3,7 @@ import {
   Clock,
   Disc,
   HardDrive,
+  Info,
   Network,
   Star,
   Trash2,
@@ -42,6 +43,7 @@ const NAV_ITEMS = [
   { id: 'favorites', label: 'Favorit', icon: Star },
   { id: 'trash', label: 'Sampah', icon: Trash2 },
   { id: 'activity', label: 'Aktivitas', icon: Activity },
+  { id: 'about', label: 'Tentang', icon: Info },
 ];
 
 export default function Sidebar({
@@ -240,6 +242,16 @@ export default function Sidebar({
           <span className="truncate font-medium">{serverName || 'Server Lokal'}</span>
           <span className="shrink-0">LAN internal</span>
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            onNavigateView('about');
+            onClose?.();
+          }}
+          className="mt-1.5 block cursor-pointer text-[11px] font-medium text-[var(--ssm-text-muted)] transition-colors hover:text-[var(--ssm-accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ssm-accent)]"
+        >
+          Developed by Naufal Pratomo
+        </button>
       </div>
     </aside>
   );

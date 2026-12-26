@@ -21,6 +21,7 @@ import MoveCopyModal from './components/MoveCopyModal.jsx';
 import ConfirmDialog from './components/ConfirmDialog.jsx';
 import TrashView from './components/TrashView.jsx';
 import ActivityView from './components/ActivityView.jsx';
+import AboutView from './components/AboutView.jsx';
 import JobsToast from './components/JobsToast.jsx';
 import * as api from './lib/api.js';
 import {
@@ -1495,6 +1496,10 @@ export default function App() {
                 error={secondaryError}
                 onRetry={() => loadSecondaryView('activity')}
               />
+            )}
+
+            {activeView === 'about' && (
+              <AboutView server={serverInfo} drives={drives} />
             )}
           </div>
         </main>
