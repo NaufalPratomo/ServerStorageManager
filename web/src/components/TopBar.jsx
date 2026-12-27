@@ -104,7 +104,8 @@ export default function TopBar({
         </span>
 
         <input
-          type="search"
+          type="text"
+          inputMode="search"
           value={searchQuery}
           disabled={searchDisabled}
           onChange={(e) => onSearchChange?.(e.target.value)}

@@ -647,4 +647,26 @@ describe('searchFiles', () => {
     assert.ok(res2.results.length <= 20);
     assert.equal(res2.truncated, true);
   });
+
+  it('skips descending into heavy system/cache dirs unless searched directly', async () => {
+    const nodeModules = path.join(root, 'node_modules');
+    const recycleDir = path.join(root, '$RECYCLE.BIN');
+    await fs.mkdir(nodeModules, { recursive: true });
+    await fs.mkdir(recycleDir, { recursive: true });
+    await fs.writeFile(path.join(nodeModules, 'laporan-pkg.txt'), 'pkg');
+    await fs.writeFile(path.join(recycleDir, 'laporan-recycled.txt'), 'bin');
+
+    const topRes = await searchFiles({ root, query: 'laporan', appRoot });
+    const topNames = topRes.results.map((r) => r.name);
+    assert.ok(!topNames.includes('laporan-pkg.txt'));
+    assert.ok(!topNames.includes('laporan-recycled.txt'));
+
+    // Searching directly inside node_modules still finds files inside it
+    const directRes = await searchFiles({ root: nodeModules, query: 'laporan', appRoot });
+    assert.deepEqual(directRes.results.map((r) => r.name), ['laporan-pkg.txt']);
+
+    // Searching for the folder name itself still matches it
+    const dirNameRes = await searchFiles({ root, query: 'node_modules', appRoot });
+    assert.deepEqual(dirNameRes.results.map((r) => r.name), ['node_modules']);
+  });
 });

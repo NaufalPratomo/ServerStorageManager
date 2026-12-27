@@ -235,24 +235,6 @@ export default function Sidebar({
           </div>
         )}
       </div>
-
-      {/* Footer */}
-      <div className="shrink-0 border-t border-[var(--ssm-border)] px-4 py-3">
-        <div className="flex items-center justify-between text-xs text-[var(--ssm-text-muted)]">
-          <span className="truncate font-medium">{serverName || 'Server Lokal'}</span>
-          <span className="shrink-0">LAN internal</span>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            onNavigateView('about');
-            onClose?.();
-          }}
-          className="mt-1.5 block cursor-pointer text-[11px] font-medium text-[var(--ssm-text-muted)] transition-colors hover:text-[var(--ssm-accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ssm-accent)]"
-        >
-          Developed by Naufal Pratomo
-        </button>
-      </div>
     </aside>
   );
 
